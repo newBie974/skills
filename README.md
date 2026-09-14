@@ -1,68 +1,85 @@
 # 🛠️ Claude Skills
 
-Ma collection de [Claude Skills](https://www.anthropic.com/news/agent-skills) — des outils spécialisés que j'utilise au quotidien pour builder en solo.
+My [Claude Skills](https://www.anthropic.com/news/agent-skills) — the reusable parts of the
+harness I use to ship apps solo. Part of a wider set of public artifacts, alongside
+[`claude-md-templates`](https://github.com/newBie974/claude-md-templates).
 
-Un skill = un fichier `SKILL.md` que Claude charge automatiquement quand tu l'invoques avec `/<nom-du-skill>`. Plutôt que de recopier un prompt à chaque fois, tu transformes Claude en outil persistant et reproductible.
+A skill is a `SKILL.md` file the agent loads on demand. Instead of re-pasting a prompt you
+half-remember, the workflow becomes a file: versioned, reviewable, and improvable over time.
 
 ---
 
-## Skills disponibles
+## Skills
 
-| Skill | Description | Statut |
+| Skill | What it does | Status |
 |---|---|---|
-| [`product-scout`](./product-scout/SKILL.md) | Génère 10 idées de produits digitaux pour une niche donnée, avec scoring sur 100, recherche web réelle, et plan marketing complet. | ✅ Stable |
+| [`app-store-review`](./app-store-review/SKILL.md) | Answers App Store Connect submission questions and flags review traps, from a memo accumulated across four real App Store submissions — and appends every new question it meets. | ✅ Stable |
+| [`product-scout`](./product-scout/SKILL.md) | Generates 10 scored digital product ideas for a given niche, with real web research, MVP scope, competitors and a marketing plan. | ✅ Stable |
 
 ---
 
-## Installation
+## `app-store-review` — why this one exists
 
-Cloner le repo dans le dossier des skills Claude :
+Nobody sat down and wrote [`REFERENCE.md`](./app-store-review/REFERENCE.md). It accumulated.
+
+Every time I submitted an app and hit a question I hadn't seen — a rewritten age-rating
+questionnaire, a privacy label edge case, a rejection under 5.1.1(v) — the answer and the
+reasoning behind it got appended. Four submissions later it's 400 lines of things Apple
+does not explain well anywhere.
+
+That's the pattern worth stealing, more than the content: **a reference file the agent
+appends to itself**. Most agent setups repeat your work. This one compounds it. The skill's
+second half is a standing instruction to write down anything new it had to figure out.
+
+It also ships with its own **known-gaps section** — the questions I've identified but not yet
+answered from a real submission. An accumulated memo grows around whatever you shipped last,
+which means its blind spots are invisible unless you name them. So they're named, and the skill
+treats a gap as a flag to raise rather than a silence to fill with a guess.
+
+> The reference is in French — it was written in the field. The skill answers in whatever
+> language you write to it.
+
+---
+
+## Install
+
+Clone into your Claude skills directory:
 
 ```bash
 git clone https://github.com/newBie974/skills.git ~/.claude/skills-newbie974
 ```
 
-Ou installer un skill spécifique :
+Or take a single skill:
 
 ```bash
-mkdir -p ~/.claude/skills/product-scout
-curl -o ~/.claude/skills/product-scout/SKILL.md \
-  https://raw.githubusercontent.com/newBie974/skills/main/product-scout/SKILL.md
+mkdir -p ~/.claude/skills/app-store-review
+curl -o ~/.claude/skills/app-store-review/SKILL.md \
+  https://raw.githubusercontent.com/newBie974/skills/main/app-store-review/SKILL.md
+curl -o ~/.claude/skills/app-store-review/REFERENCE.md \
+  https://raw.githubusercontent.com/newBie974/skills/main/app-store-review/REFERENCE.md
 ```
 
-Puis dans Claude Code ou Claude Desktop :
+Then, in Claude Code or Claude Desktop:
 
 ```
-/product-scout [ta niche]
+/app-store-review          my app is free, no IAP — what do I answer on content rights?
+/product-scout             legal freelancers
+/product-scout             parents of babies type: mobile
 ```
 
 ---
 
-## Usage
+## Contributing
 
-### `product-scout`
-
-Brainstorm structuré pour trouver ta prochaine app à shipper.
-
-```
-/product-scout freelances juridiques
-/product-scout parents de bébés type: mobile
-/product-scout créateurs TikTok audience: créateurs
-/product-scout productivité dev type: extension
-```
-
-Le skill lance ~8 recherches web, agrège les pain points, et sort un rapport complet : 10 idées classées, scoring honnête, MVP détaillé, concurrents, pricing, plan d'acquisition 3 canaux par idée.
-
-Plus d'infos : [article de blog](#) (à venir).
+Got a skill idea, or a fix? Pull requests welcome. For `app-store-review` in particular:
+if Apple asked you something the memo doesn't cover, that's the most useful PR there is.
 
 ---
 
-## Contribuer
+## License
 
-Tu as une idée de skill ou tu veux améliorer un de ceux-là ? Pull requests bienvenues.
+MIT — do what you want with it.
 
 ---
 
-## Licence
-
-MIT — fais-en ce que tu veux.
+Built by [Aymeric Dijoux](https://github.com/newBie974) · [aymeric.dijoux.dev](https://aymeric.dijoux.dev)
