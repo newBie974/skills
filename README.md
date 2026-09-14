@@ -15,6 +15,7 @@ half-remember, the workflow becomes a file: versioned, reviewable, and improvabl
 |---|---|---|
 | [`app-store-review`](./app-store-review/SKILL.md) | Answers App Store Connect submission questions and flags review traps, from a memo accumulated across four real submissions — and appends every new question it meets. | ✅ Stable |
 | [`claude-md-init`](./claude-md-init/SKILL.md) | Writes a project's `CLAUDE.md` contract by reading the codebase first — pinned stack, invariants derived from the real data model, limits, and a checklist the agent runs on itself. | ✅ Stable |
+| [`screenshot-scaffold`](./screenshot-scaffold/SKILL.md) | Builds App Store screenshots by composing the text deterministically first, then letting an image model polish it — so the typography is correct and survives Apple's crop. Ships the three scripts. | ✅ Stable |
 | [`convex-migration`](./convex-migration/SKILL.md) | Integrates Convex, or migrates a Supabase backend to it — including the features that have no declarative equivalent and become code you own. | ✅ Stable |
 | [`app-launch-playbook`](./app-launch-playbook/SKILL.md) | Plans a solo app launch with no budget: triaging which tactics apply, reading view counts correctly, and splitting what an agent can do from what you must. | ✅ Stable |
 | [`product-scout`](./product-scout/SKILL.md) | Generates 10 scored digital product ideas for a given niche, with real web research, MVP scope, competitors and a marketing plan. | ✅ Stable |
@@ -48,7 +49,7 @@ treats a gap as a flag to raise rather than a silence to fill with a guess.
 
 ## Skills that carry a reference
 
-Three of these ship a `REFERENCE.md` beside the `SKILL.md`. The split is deliberate: `SKILL.md`
+Four of these ship a `REFERENCE.md` beside the `SKILL.md`. The split is deliberate: `SKILL.md`
 holds judgement — when to use this, what to check first, what not to do — and `REFERENCE.md`
 holds the facts that would be wrong to answer from memory. The skill stays readable, the
 knowledge stays correctable, and the agent is told to read the reference before answering rather
@@ -86,6 +87,7 @@ Then, in Claude Code or Claude Desktop:
 /claude-md-init       write the contract for this repo
 /convex-migration     should I move this Supabase backend to Convex?
 /app-launch-playbook  I shipped last week and my videos get 200 views
+/screenshot-scaffold  build the App Store screenshots for this app
 /product-scout        legal freelancers
 ```
 
