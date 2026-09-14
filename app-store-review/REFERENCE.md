@@ -402,25 +402,252 @@ la vidéo** choisie dans ASC, pas un PNG téléversé. Jusqu'à 3 previews par l
 
 ---
 
+## Compte de démo pour la review (Guideline 2.1)
+
+Toute app avec un login doit fournir des identifiants **qui marchent**. Une review sans accès =
+rejet immédiat, sans que le reste soit lu.
+
+Où : Version iOS → **Informations destinées à l'équipe de vérification**. Email + mot de passe +
+**instructions d'usage**. Le reviewer teste avec le minimum d'effort : s'il ne comprend pas en
+15 secondes comment faire fonctionner l'app, il rejette.
+
+> Modèle de note review (VoiceJournal, en anglais — le reviewer est anglophone) :
+> ```
+> On first launch after login, an AI data consent screen appears.
+> Tap "I accept and continue" to proceed.
+> Then tap the central orb to start recording. Speak for at least
+> 30 seconds. Tap again to stop. Then tap "Analyze my entry".
+> ```
+
+Écrire les contraintes non devinables (durée minimale d'enregistrement, écran de consentement,
+parcours obligatoire) **dans la note**, pas seulement dans l'app.
+
+---
+
+## Permissions iOS — chaînes d'usage
+
+- **En anglais** (ou bilingue) : le reviewer est anglophone et lit ce texte tel quel.
+- **Descriptif et spécifique**, jamais générique. « pour améliorer votre expérience » = motif de rejet.
+
+```
+NSMicrophoneUsageDescription
+  ✅ "VoiceJournal needs microphone access to record your voice journal."
+  ❌ "Cette app a besoin du micro."
+```
+
+Même règle pour `NSSpeechRecognitionUsageDescription`, `NSLocationWhenInUseUsageDescription`,
+`NSPhotoLibraryUsageDescription`, `NSCameraUsageDescription`.
+
+---
+
+## Abonnements & IAP — App Store Connect
+
+### Groupe d'abonnements
+> ⚠️ **Le nom du groupe doit correspondre au nom de l'app.** Un nom différent → abonnements
+> **refusés**. Piège silencieux : le refus porte sur l'abonnement, pas sur l'app, et le message
+> ne dit pas pourquoi.
+
+### Produits — champs obligatoires
+Nom de référence (interne — absent = « Métadonnées manquantes ») · Product ID (`monthly`,
+`yearly`) · durée · prix (via « Ajouter la tarification ») · langues FR + EN avec nom d'affichage
+et description · **capture d'écran du paywall** (obligatoire).
+
+### Free trial
+Page produit → « Prix de l'abonnement » → **Offres d'introduction**. N'apparaît qu'**après** la
+configuration du prix — c'est ce qui fait croire que l'option n'existe pas.
+
+### Rattachement à la version
+Le **premier** abonnement doit être soumis **avec une nouvelle version de l'app**. Les produits
+ne sont pas testables avec la clé production avant soumission — c'est normal, ne pas chercher à
+corriger.
+
+### RevenueCat — 2 clés `.p8` DIFFÉRENTES
+| Clé | Où la générer | Section RevenueCat |
+|---|---|---|
+| In-App Purchase Key (obligatoire) | Users & Access → Integrations → In-App Purchase | « In-app purchase key configuration » |
+| App Store Connect API Key (recommandée) | Users & Access → Integrations → App Store Connect API | « App Store Connect API » |
+
+Ne jamais réutiliser le même fichier pour les deux.
+
+Côté build : clé `appl_` (pas `test_`) dans les secrets EAS production · entitlement `pro` avec
+les produits attachés · offering `default` avec **un seul produit par package**.
+
+---
+
+## Exigences Apple DANS l'app — rejet immédiat si absentes
+
+| # | Guideline | Exigence |
+|---|---|---|
+| 1 | **5.1.1** | **Suppression de compte** dans Settings. Doit supprimer *toutes* les données **et** le compte auth. Le client ne peut pas supprimer `auth.users` → Edge Function avec service role key. Apple vérifie que le bouton marche. |
+| 2 | **5.1.2(i)** *(2025)* | **Consentement IA** avant toute transmission à un service tiers. Nommer les services explicitement (« Google Gemini reçoit le texte »). Boutons J'accepte / Non merci + lien privacy. |
+| 3 | **3.1.2(c)** | **Paywall complet** : titre, durée, prix, texte d'essai, texte légal de renouvellement, liens cliquables Terms + Privacy, et **bouton « Restaurer les achats »**. |
+| 4 | **5.1.1** | **Privacy Policy** cliquable depuis Settings ou le paywall. Utiliser `WebBrowser.openBrowserAsync()` — `Linking.openURL` peut crasher. |
+| 5 | **5.2.1** | **Terms of Service** cliquables depuis Settings **et** le paywall. Obligatoire dès qu'il y a un abonnement. |
+| 6 | **4.8** | **Sign in with Apple** via le composant officiel `AppleAuthenticationButton` d'`expo-apple-authentication`. Un bouton générique est rejeté. |
+| 7 | — | **Disclaimer santé** si l'app produit un score ou un conseil bien-être : « Ne constitue pas un avis médical ou psychologique. » |
+
+### Formulation exacte du texte d'essai (3.1.2c)
+> ✅ « Essai gratuit de 7 jours. Ensuite 4,99 €/mois sera **automatiquement** débité. »
+> ❌ « 7 jours gratuits, puis 4,99 € »
+
+Le mot **automatiquement** est ce qui manque dans le rejet type.
+
+### Interdits absolus
+« Coming Soon » ou feature non implémentée · mock data visible · **bouton mort** · `console.log`
+en production · revendiquer un « chiffrement de bout en bout » quand c'est du HTTPS · clés API
+exposées côté client.
+
+---
+
+## Rejets réellement encaissés — cause et correctif
+
+Les deux derniers sont les plus instructifs : ni l'un ni l'autre n'est un manquement de
+conformité. Ce sont des **comportements d'UI** qu'un reviewer pressé interprète comme une app
+cassée.
+
+| Rejet | Ce qui s'est passé | Correctif |
+|---|---|---|
+| **3.1.2(c)** — Terms of Use manquant | Pas de lien CGU dans l'app **ni** dans la description ASC | Les deux sont nécessaires : liens cliquables sur le paywall **et** URLs en fin de description |
+| **3.1.2(c)** — Free trial pas clair | Texte sans le mot « automatiquement » | Reformuler (cf. § ci-dessus) |
+| **2.1(b)** — IAP error | Erreur au clic sur acheter | Désactiver le bouton quand les offerings ne chargent pas · produits en « Ready to Submit » |
+| **5.1.1** — Account deletion | Suppression absente ou partielle | Edge Function service role : entries + profiles + `auth.users` |
+| **5.1.2(i)** — AI data disclosure | Données envoyées à l'IA sans consentement | Écran de consentement nommant les services |
+| Abonnement « Refusé » | Nom du groupe ≠ nom de l'app | Renommer le groupe à l'identique |
+
+### Rejet Design 4 — UI coupée sur iPad
+**Apple teste TOUJOURS sur iPad, même avec `supportsTablet: false`.**
+
+`paddingBottom: 48` était insuffisant : la tab bar iPad fait ~83 px et le safe area inset diffère.
+Les boutons « I accept and continue » (consent) et « Analyze my entry » (record) étaient
+**entièrement cachés derrière la tab bar**.
+
+Correctif : écran scrollable (`ScrollView` / `ScreenContainer scrollable`) · **ne pas** combiner
+`flex: 1` avec `justifyContent: 'space-between'` ou `'center'` sur un écran à bouton bas ·
+**`paddingBottom` de 140 px minimum**, posé globalement dans `ScreenContainer` · pour les écrans
+non scrollables (record), le padding va sur la `bottomArea`.
+Écrans concernés : paywall, consent, login, record, settings — **tout écran avec un bouton en bas**.
+
+### Rejet 2.1(a) — « No action when tapping Analyze my entry »
+Le reviewer a enregistré **1 seconde**. `handleAnalyze` vérifiait `isValidDuration()` et
+retournait `false` **silencieusement**. Le bouton paraissait mort.
+
+Correctif : toujours un retour visible quand une action n'aboutit pas — alerte, toast, animation ·
+expliquer la raison (« Recording too short. Speak for at least 15 seconds. ») · durée minimale
+réaliste · et **le mentionner dans la note review**.
+
+> **Règle générale** : Apple teste avec le minimum d'effort. Un bouton cliquable qui ne produit
+> rien de visible est un rejet automatique. Chaque élément cliquable doit toujours produire un
+> résultat perceptible.
+
+---
+
+## Build & soumission (EAS)
+
+```bash
+eas env:create --name EXPO_PUBLIC_RC_API_KEY --value appl_xxx --environment production
+eas build  --profile production --platform ios
+eas submit --platform ios
+```
+
+Si erreur de capabilities : `"env": { "EXPO_NO_CAPABILITY_SYNC": "1" }` dans le profil production
+d'`eas.json`, puis activer **Sign in with Apple** manuellement sur l'App ID dans le portail Apple
+Developer.
+
+Après `submit` : vérifier que le build apparaît → attacher les abonnements à la version →
+métadonnées → screenshots → « Soumettre pour vérification ».
+
+---
+
+## Versions — les trains Apple (ITMS-90186 / ITMS-90062)
+
+```
+ITMS-90186: Invalid Pre-Release Train — The train version '1.0.0' is closed
+ITMS-90062: CFBundleShortVersionString [1.0.0] must contain a higher version
+            than that of the previously approved version [1.0.0]
+```
+
+**Cause** : un nouveau build soumis avec la **même version marketing** qu'une version déjà
+approuvée. Une fois `1.0.0` approuvée, son train est **fermé** définitivement.
+
+| Champ | Rôle | Doit changer ? |
+|---|---|---|
+| `version` (`CFBundleShortVersionString`) | Version marketing visible sur le Store | **Oui**, à chaque soumission après approbation |
+| `buildNumber` (`CFBundleVersion`) | Build interne | Incrémenté automatiquement par EAS |
+
+**Workflow avant chaque release** : bump `version` dans `app.json` → commit (`chore: bump to
+v1.1.0`) → créer la version dans ASC (**+ Version**) → `eas build` → `eas submit` → release notes
+→ soumettre.
+
+> Le build est perdu si l'erreur est commise, et il a consommé un crédit EAS. Le rebuild en
+> consomme un second. Bumper la version **avant** le build, pas après le mail d'Apple.
+
+---
+
+## Après l'approbation — ce qui bloque encore la publication
+
+### Piège 1 — Bouton « Publier cette version » absent (DSA)
+App approuvée, statut **« Prête pour la distribution »**, « Publier manuellement » coché mais
+grisé, aucun bouton de publication.
+
+**Cause** : statut **DSA / commerçant** en cours de vérification. Apple bloque la publication
+tant que le compte développeur n'est pas **« Vérifié »**.
+Vérifier : **Business → Informations sur le commerçant** → doit être **« Vérifié »** en vert.
+
+Options : attendre (1–7 jours ouvrés), ou publier hors-UE en décochant les pays UE dans
+**Tarifs et disponibilité** — le bouton réapparaît alors.
+
+### Piège 2 — 175 pays « Non disponible » après approbation
+> Cas réel (v1.0) : 174 « Non disponible » + 1 « Vente impossible » = **tous** les pays, avec le
+> message *« Le statut de commerçant est requis pour distribuer du contenu dans l'App Store au
+> sein de l'Union européenne. »*
+
+Le DSA ne concerne que 27 pays, mais ASC avait décoché **tous** les pays. Comportement surprenant,
+donc à connaître.
+
+**Résolution en 2 temps** : (1) cocher tous les pays **sauf l'UE** → live sur ~170 pays en
+30 min–4 h ; (2) une fois le SIREN/RIB validés et le statut vert, recocher l'UE.
+Ne pas attendre le DSA pour publier hors UE : le launch partiel est légitime et ne coûte que
+quelques jours sur l'UE.
+
+### Piège 3 — Lien App Store en 404 après approbation
+Par ordre de fréquence : (1) le bouton **« Publier cette version » n'a pas été cliqué** — une app
+en publication manuelle ne se publie jamais toute seule ; (2) pays décochés restés exclus ;
+(3) confusion de statut — **« Prête pour la distribution »** (pastille jaune) = approuvée mais
+**pas publiée** ; seul **« Disponible sur l'App Store »** (vert) est live.
+
+```bash
+for country in fr us gb de es ca; do
+  echo -n "$country: "; curl -sI "https://apps.apple.com/$country/app/id<APP_ID>" | head -1
+done
+# 200 = dispo · 404 = non publiée ou exclue · 429 = rate-limit, réessayer
+```
+
+**Délai de propagation : 30 min à 4 h** après le clic sur Publier. Ne pas diagnostiquer un 404
+avant 30 minutes.
+
+---
+
 ## ⚠️ Trous connus du mémo — à remplir à la prochaine soumission
 
-Ce mémo s'est construit autour de **Noan** (13 mentions) et un peu de **Ti Boug** (3).
-**VoiceJournal n'y a jamais été capitalisée (0 mention)** alors que c'est la plus riche en
-cas particuliers : micro, abonnement RevenueCat, score de bien-être.
+Ces entrées sont **des questions identifiées, pas des réponses**. Ne jamais y répondre de
+mémoire : les remplir depuis une soumission réelle, puis supprimer la ligne d'ici et l'écrire
+dans la section thématique qui convient.
 
-Les entrées ci-dessous sont **des questions identifiées, pas des réponses**. Ne jamais y
-répondre de mémoire : les remplir depuis une soumission réelle, puis supprimer la ligne de
-cette section et l'écrire dans la section thématique qui convient.
-
-| Manque | Où est la réponse | Pourquoi ça compte |
+| Manque | Où sera la réponse | Pourquoi ça compte |
 |---|---|---|
-| **Export compliance** — `ITSAppUsesNonExemptEncryption` dans `Info.plist` / question ASC à chaque build | Les 4 apps. Question posée à **chaque** soumission | Bloque l'envoi du build. HTTPS seul = exemption, mais la déclaration reste obligatoire |
-| **Chaînes de permission** — `NSMicrophoneUsageDescription`, `NSSpeechRecognition…`, `NSLocationWhenInUse…` | VoiceJournal (micro), Ti Boug (localisation) | Motif de rejet classique : chaîne vague (« pour améliorer l'expérience ») ou absente |
-| **Guideline 3.1.1** — achats intégrés, liens de paiement externes, restauration d'achat | VoiceJournal + RevenueCat | Le bouton « Restaurer mes achats » manquant est un rejet quasi systématique sur une app à abonnement |
-| **Guideline 2.1** — compte de démo pour la review | Toutes les apps avec login | Une review sans identifiants valides = rejet immédiat, sans lecture du reste |
-| **Contenu généré par IA** — ce qui se déclare, et où | VoiceJournal (Claude), Ti Boug (Gemini), Noan | 3 apps sur 4 sont concernées et rien n'est écrit |
-| **Bien-être / Mind Score** — ce qui a été répondu à l'étape « Médical ou bien-être » | VoiceJournal | Le § existe pour Noan, jamais rempli pour une app à score de bien-être |
-| **TestFlight** — review de build externe, ce qui diffère de la review App Store | Toutes | Pas une soumission Store, mais mêmes pièges sur les permissions |
+| **Export compliance** — `ITSAppUsesNonExemptEncryption` dans `app.json` / la question ASC à chaque build | Prochaine soumission, quelle que soit l'app | Posée à **chaque** envoi de build. HTTPS seul = exemption, mais la déclaration reste obligatoire et bloque tant qu'elle manque |
+| **Étape « Médical ou bien-être »** — ce qui a été répondu pour une app à score de bien-être | VoiceJournal (Mind Score) | Le § existe, rempli pour Noan seulement. Le disclaimer in-app est documenté ; la **réponse au questionnaire ASC** ne l'est pas |
+| **TestFlight** — review de build externe, ce qui diffère de la review Store | Prochain test externe | Mêmes pièges sur les permissions et le compte de démo, process différent |
 
-> Règle : si une soumission fait apparaître une de ces questions, la réponse s'écrit **le jour même**.
-> Une réponse trouvée et non notée est une réponse que la soumission suivante repaiera.
+> Règle : si une soumission fait apparaître une de ces questions, la réponse s'écrit **le jour
+> même**. Une réponse trouvée et non notée est une réponse que la soumission suivante repaiera.
+
+---
+
+## Sources fusionnées dans ce mémo
+
+- Soumissions Noan (09/2026) — questionnaire 2025+, foyer partagé, App Preview
+- Ti Boug — app régionale, données open data
+- `voicejournal-retention/docs/apple-publish-guide.md` (719 lignes) — fusionné le 14/09/2026 :
+  compte de démo, permissions, IAP/RevenueCat, exigences in-app, rejets encaissés, EAS, DSA,
+  trains de version
