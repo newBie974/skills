@@ -1,0 +1,72 @@
+{
+  "id": "lighthouse",
+  "group": "places",
+  "order": 1,
+  "title": "The lighthouse",
+  "seoTitle": "The lighthouse of Port-Example: history and visit",
+  "description": "The lighthouse of Port-Example stands at the end of the breakwater. When it was lit, who kept it, and what can be seen of it today.",
+  "lead": "A white tower with red bands stands at the end of the breakwater. It has marked the harbour entrance since the nineteenth century.",
+  "nature": "fact",
+  "kind": "place",
+  "schemaType": "TouristAttraction",
+  "sections": [
+    {
+      "heading": "A light for the harbour entrance",
+      "paragraphs": [
+        "The lighthouse was first lit in 1871. It replaced a lantern hung on a mast, which the fishermen found too weak in fog.",
+        "Keepers lived in the house at its foot until the light was automated in the 1970s."
+      ]
+    },
+    {
+      "heading": "On the spot",
+      "paragraphs": [
+        "The breakwater is open to walkers. The tower itself is closed: it is looked at from outside.",
+        "The keeper's house at its foot is still standing. The heritage register lists it together with the tower."
+      ]
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": "First lit",
+      "value": "1871"
+    },
+    {
+      "label": "Automated",
+      "value": "In the 1970s"
+    },
+    {
+      "label": "Where",
+      "value": "End of the breakwater"
+    }
+  ],
+  "image": {
+    "src": "/img/lighthouse.jpg",
+    "alt": "A white lighthouse with red bands on a breakwater, drawn in flat colours.",
+    "caption": "Drawing made for this example. It is not a photograph.",
+    "width": 1200,
+    "height": 675
+  },
+  "cta": {
+    "href": "/?at=120,-45,1.57"
+  },
+  "sources": [
+    {
+      "title": "Lights of the coast: Port-Example lighthouse",
+      "url": "https://lights.example.org/port-example"
+    },
+    {
+      "title": "Regional heritage register: lighthouse and keeper's house",
+      "url": "https://heritage.example.org/register/port-example-lighthouse"
+    }
+  ],
+  "uncertainties": [
+    "Year of automation: 1974 or 1977 depending on the source. The text says \"in the 1970s\".",
+    "Height of the tower: no source read gives a figure. Not written."
+  ],
+  "corrections": [
+    "\"The tallest lighthouse of the coast\" removed: not confirmed by any source, and it read like an advertisement.",
+    "Height of 22 metres removed: found nowhere in the pages read."
+  ],
+  "verification": "verified",
+  "updated": "2026-12-30"
+}

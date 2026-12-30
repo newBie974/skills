@@ -1,0 +1,49 @@
+{
+  "id": "harbour-cafe",
+  "group": "places",
+  "order": 2,
+  "title": "The Harbour Café",
+  "seoTitle": "The Harbour Café in Port-Example: what it is",
+  "description": "The Harbour Café is a café on the harbour front of Port-Example, in a former net store. Where it is and what the building was.",
+  "lead": "The Harbour Café is a café on the harbour front, facing the quay. It occupies a former net store.",
+  "nature": "fact",
+  "kind": "business",
+  "sections": [
+    {
+      "heading": "What it is",
+      "paragraphs": [
+        "The café stands on Quay Street. The building was a store where the fishermen dried and mended their nets, and the heritage register lists its stone front."
+      ]
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": "Street",
+      "value": "Quay Street"
+    },
+    {
+      "label": "Building",
+      "value": "Former net store, stone front listed in the heritage register"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Regional heritage register: net store, Quay Street",
+      "url": "https://heritage.example.org/register/port-example-net-store"
+    },
+    {
+      "title": "Port-Example town council: shops and services",
+      "url": "https://council.example.net/shops"
+    }
+  ],
+  "uncertainties": [
+    "Whether the café is trading today could not be confirmed. The page says what it is and adds the standard notice.",
+    "Street number: 4 for the council, 6 for a travel site. Number left out."
+  ],
+  "corrections": [
+    "Sentence about the menu removed: nothing about food, prices or ratings on a business page.",
+    "Street number removed: the sources disagree."
+  ],
+  "verification": "verified",
+  "updated": "2026-12-20"
+}

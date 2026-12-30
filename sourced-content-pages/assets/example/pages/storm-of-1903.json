@@ -1,0 +1,69 @@
+{
+  "id": "storm-of-1903",
+  "group": "stories",
+  "order": 2,
+  "title": "The storm of 1903",
+  "seoTitle": "The storm of 1903 in Port-Example: what happened",
+  "description": "In 1903 a storm broke the breakwater of Port-Example and sank boats in the harbour. What the records say, and where they differ.",
+  "lead": "In the winter of 1903 a storm broke through the breakwater and sank boats at their moorings. The harbour was rebuilt over the following years.",
+  "nature": "fact",
+  "kind": "article",
+  "sensitive": "Names no one, but families of the town lost boats and relatives: keep the tone plain.",
+  "sections": [
+    {
+      "heading": "What happened",
+      "paragraphs": [
+        "The storm reached the coast during the night. By morning the sea had opened a breach in the breakwater, and several fishing boats had sunk in the harbour.",
+        "The breakwater was repaired and raised in the years that followed."
+      ]
+    },
+    {
+      "heading": "Where the records differ",
+      "paragraphs": [
+        "The two accounts read do not agree on the toll. The council history speaks of boats lost and no deaths. The gazette article, written much later from family memories, mentions two men drowned. No record from the time was found to settle it."
+      ]
+    },
+    {
+      "heading": "On the spot",
+      "paragraphs": [
+        "The repaired section can still be told apart on [the breakwater](page:lighthouse): its stone is of a different colour."
+      ]
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": "Year",
+      "value": "1903"
+    },
+    {
+      "label": "Damage",
+      "value": "Breakwater breached, fishing boats sunk"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Port-Example town council: history of the harbour",
+      "url": "https://council.example.net/history/harbour"
+    },
+    {
+      "title": "Coast Gazette: the night the breakwater gave way",
+      "url": "https://gazette.example.com/2003/the-night-the-breakwater-gave-way"
+    },
+    {
+      "title": "Regional heritage register: Port-Example breakwater",
+      "url": "https://heritage.example.org/register/port-example-breakwater"
+    }
+  ],
+  "uncertainties": [
+    "Deaths: none for the council, two for the gazette. The page gives both versions and says which is the later account.",
+    "Exact date: 11 or 12 February depending on the source. The text says \"in the winter of 1903\".",
+    "Number of boats sunk: figures from 7 to 12. The text says \"several\"."
+  ],
+  "corrections": [
+    "\"Twelve boats\" replaced by \"several\": the sources give different figures.",
+    "\"A night of terror\" removed: sensational, and in no source.",
+    "Section added on the disagreement about the toll, in place of a flat statement that two men drowned."
+  ],
+  "verification": "verified",
+  "updated": "2026-12-30"
+}

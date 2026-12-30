@@ -1,0 +1,60 @@
+{
+  "name": "Port-Example on foot",
+  "url": "https://port-example.example",
+  "lang": "en",
+  "locale": "en_GB",
+  "summary": "Sourced pages about the fictional harbour town of Port-Example: its places and its stories.",
+  "about": "Port-Example does not exist. This site is the example shipped with the sourced-content-pages skill: the town, the facts and the sources (all on reserved example domains) are invented to show the format. The illustration is a drawing, not a photograph.",
+  "consulted": "December 2026",
+  "urlStyle": "dir",
+  "pagesDir": "pages",
+  "static": "static",
+  "home": {
+    "generate": true,
+    "lead": "A harbour town in a few pages: what to see, and what people tell about it. Every page lists its sources."
+  },
+  "groups": [
+    {
+      "id": "places",
+      "title": "Places",
+      "lead": "What stands in the town today.",
+      "description": "The places of Port-Example, each with its history, key facts and sources."
+    },
+    {
+      "id": "stories",
+      "title": "Legends and stories",
+      "lead": "One legend and one true story, kept apart.",
+      "description": "The legends and the documented stories of Port-Example, with their sources.",
+      "showNature": true
+    }
+  ],
+  "cta": {
+    "heading": "See it on the map",
+    "text": "The interactive map opens on the spot.",
+    "label": "Open the map"
+  },
+  "defaultImage": "/img/lighthouse.jpg",
+  "footer": "Independent example site, not affiliated with any town or business.",
+  "contact": {
+    "label": "open an issue",
+    "href": "https://issues.example.org/port-example"
+  },
+  "robots": {
+    "aiTraining": "allow"
+  },
+  "llms": {
+    "sections": [
+      {
+        "title": "The interactive map",
+        "links": [
+          {
+            "label": "Open the map",
+            "href": "/",
+            "note": "the town on a map, in the browser"
+          }
+        ]
+      }
+    ],
+    "pagesTitle": "The town"
+  }
+}

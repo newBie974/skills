@@ -1,0 +1,56 @@
+/* tour.css - styles of tour.js. Everything hangs under .tour, with the same weight of selector everywhere:
+   a host rule such as "#hud p" or "button { … }" is the usual reason a caption or the closing card looks wrong.
+   Load this file after the styles of the game, and check the result with getComputedStyle, not by reading rules.
+
+   While the tour runs, <html> carries the class tour-active: hide what belongs to the game with it.
+   Adapt the two selectors below to your own interface. */
+.tour-active #hud, .tour-active #start { display: none !important; }
+
+.tour { position: fixed; inset: 0; z-index: 30; cursor: pointer; color: #fbf8ee; font: 16px/1.45 Georgia, "Iowan Old Style", "Times New Roman", serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.tour[hidden] { display: none; }
+/* a dark foot under the caption: white text must stay readable over a white wall or a bright sky */
+.tour::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46vh; background: linear-gradient(180deg, rgba(12, 16, 14, 0), rgba(12, 16, 14, .62)); pointer-events: none; }
+
+.tour .tour-bar { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: calc(18px + env(safe-area-inset-left)); right: calc(18px + env(safe-area-inset-right)); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+.tour .tour-place { font-style: italic; font-size: 1.15rem; }
+.tour .tour-step { font: 500 .85rem/1 system-ui, sans-serif; opacity: .85; margin-right: auto; }
+.tour button, .tour a { font: 600 .95rem/1.2 system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #fbf8ee; background: rgba(14, 18, 16, .45); border: 1px solid rgba(251, 248, 238, .55); border-radius: 3px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; cursor: pointer; text-decoration: none; box-shadow: none; margin: 0; }
+.tour button:hover, .tour a:hover { background: rgba(251, 248, 238, .92); color: #26282a; }
+.tour button:focus-visible, .tour a:focus-visible { outline: 2px solid #fbf8ee; outline-offset: 2px; }
+.tour button:disabled { opacity: .35; cursor: default; pointer-events: none; }
+
+.tour .tour-caption { position: absolute; z-index: 1; left: 50%; bottom: calc(9vh + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(36rem, 88vw); text-align: center; opacity: 0; transition: opacity .9s ease; text-shadow: 0 1px 10px rgba(0, 0, 0, .8), 0 0 2px rgba(0, 0, 0, .6); pointer-events: none; }
+.tour .tour-caption.tour-on { opacity: 1; }
+.tour .tour-caption b { display: block; margin: 0 0 .45rem; font-weight: 400; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.1; }
+.tour .tour-caption b:empty { display: none; }
+.tour .tour-caption p { margin: 0; font-style: italic; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.5; text-wrap: balance; }
+
+/* ---- the closing card: the lines, then the credits, then the buttons. Buttons last: a card that opens on
+   its buttons is left before anyone has read who made the thing. tour.js adds tour-s1, tour-s2, tour-s3 in turn;
+   until its step a block is hidden, so it cannot be pressed by the tap of someone still asking for "next". */
+.tour .tour-end { position: absolute; z-index: 1; left: 50%; bottom: calc(13vh + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(38rem, 90vw); display: none; flex-direction: column; align-items: center; text-align: center; cursor: default; }
+.tour.tour-ended .tour-end { display: flex; }
+.tour.tour-ended { cursor: default; }
+/* the last caption leaves at once: fading out under the first line of the card, the two texts are read on top of each other */
+.tour.tour-ended .tour-caption { transition: none; opacity: 0; }
+.tour.tour-ended .tour-next { display: none; }
+.tour .tour-end p { margin: 0 0 .6rem; text-shadow: 0 1px 12px rgba(0, 0, 0, .85), 0 0 3px rgba(0, 0, 0, .5); text-wrap: balance; }
+.tour .tour-end .tour-end-lines p { font-style: italic; font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.4; }
+.tour .tour-end .tour-end-credits p { font: 600 1rem/1.4 system-ui, sans-serif; }
+.tour .tour-end .tour-end-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; margin-top: .6rem; }
+.tour .tour-end > div { opacity: 0; visibility: hidden; transition: opacity 2s ease, visibility 0s; }
+.tour.tour-s1 .tour-end-lines, .tour.tour-s2 .tour-end-credits, .tour.tour-s3 .tour-end-actions { opacity: 1; visibility: visible; }
+/* a tap during the ending gives the whole card at once (tour.js then sets the three classes together) */
+.tour.tour-direct .tour-end > div { transition-duration: .2s, 0s; }
+
+@media (max-height: 480px) {      /* a phone held sideways */
+  .tour .tour-caption { bottom: calc(6vh + env(safe-area-inset-bottom)); }
+  .tour .tour-caption b { font-size: 1.45rem; }
+  .tour .tour-end { bottom: calc(7vh + env(safe-area-inset-bottom)); }
+  .tour .tour-end p { margin-bottom: .35rem; }
+}
+@media (max-width: 480px) { .tour button, .tour a { padding: 10px 11px; font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .tour .tour-caption { transition-duration: .01s; }
+  .tour .tour-end > div { transition-duration: .01s, 0s; }
+}

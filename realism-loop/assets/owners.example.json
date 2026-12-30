@@ -1,0 +1,36 @@
+{
+  "shared": ["index.html", "src/main.js", "package.json", "vite.config.js"],
+  "owners": [
+    {
+      "key": "light",
+      "first": true,
+      "files": ["src/world/sky.js", "src/render/*"],
+      "scope": "renderer output, tone mapping, exposure, sun and sky balance, shadows, ambient occlusion, haze",
+      "categories": ["light"]
+    },
+    {
+      "key": "ground",
+      "files": ["src/world/terrain.js", "src/world/roads.js"],
+      "scope": "terrain, roads, pavements, verges, what lies between things",
+      "categories": ["ground", "seam"]
+    },
+    {
+      "key": "vegetation",
+      "files": ["src/world/vegetation.js", "src/world/flora*.js"],
+      "scope": "trees, hedges, grass, gardens, level of detail of plants",
+      "categories": ["lod"]
+    },
+    {
+      "key": "buildings",
+      "files": ["src/world/buildings*.js"],
+      "scope": "walls, roofs, openings, wear on built surfaces",
+      "categories": ["silhouette", "material", "place"]
+    },
+    {
+      "key": "props",
+      "files": ["src/world/props/*"],
+      "scope": "street furniture, vehicles, landmarks built by hand, signs",
+      "categories": ["scale", "contact", "repetition"]
+    }
+  ]
+}

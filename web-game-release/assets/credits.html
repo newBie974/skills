@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  Credits page template. Copy to the site's public folder, replace every {{...}},
+  delete the sections that do not apply and the comments.
+
+  Rules the page must respect (the reasons are in REFERENCE.md, "Credits page"):
+  - one line per third-party asset: what, who, licence, link to the source page;
+  - say what was changed (resized, re-encoded, cut): several licences require it;
+  - the "what is real, what is generated" section is not optional for anything that
+    depicts a real place, person or object;
+  - never write a name, a link or a licence you have not read on the source page.
+    A missing value stays a visible {{...}} until the human or the source fills it;
+    check_meta.mjs fails on a page that still shows one, so it cannot ship unnoticed;
+  - the canonical below says /credits: right on a host that drops ".html" from page
+    addresses, a 404 on one that keeps it. Write /credits.html there.
+-->
+<html lang="{{LANG, e.g. en}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Credits · {{GAME_NAME}}</title>
+<meta name="description" content="Who made {{GAME_NAME}}, where its data comes from, every third-party asset with its licence, and what is real or generated.">
+<link rel="canonical" href="{{SITE_ORIGIN}}/credits">
+<!-- paste the og:* block of share-meta.html here, with og:title "Credits · {{GAME_NAME}}" -->
+<link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+:root { --paper:#f6f3ea; --ink:#23262b; --soft:#5d6168; --accent:#b3352b; --line:#ddd8ca; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Georgia,"Times New Roman",serif; }
+main { max-width:760px; margin:0 auto; padding:64px 24px 96px; }
+header { margin-bottom:56px; }
+h1 { font-size:clamp(40px,8vw,72px); line-height:1; margin:0 0 8px; }
+header p { margin:0; font-style:italic; color:var(--accent); font-size:20px; }
+h2 { font:600 12px/1.4 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:48px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+h3 { font-size:20px; margin:22px 0 4px; }
+p { margin:0 0 12px; }
+a { color:inherit; text-underline-offset:3px; }
+a:hover { color:var(--accent); }
+.lic { font:600 11px/1 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); white-space:nowrap; margin-left:4px; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { text-align:left; vertical-align:top; padding:6px 10px 6px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+th { font:600 11px/1.4 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); }
+footer { margin-top:64px; font:13px/1.6 system-ui,sans-serif; color:var(--soft); }
+@media (max-width:560px) { th:nth-child(4), td:nth-child(4) { display:none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Credits</h1>
+  <p>{{GAME_NAME}}</p>
+</header>
+
+<section>
+  <h2>Made by</h2>
+  <h3>{{AUTHOR_NAME}}</h3>
+  <!-- Optional: one or two sentences in the author's own words. Ask for them; do not write them. -->
+  <p>{{AUTHOR_NOTE}}</p>
+  <!-- Only the links the author gave you. Do not guess a profile address. -->
+  <p><a href="{{AUTHOR_SITE}}">{{AUTHOR_SITE_LABEL}}</a></p>
+</section>
+
+<section>
+  <h2>Where the world comes from</h2>
+  <!-- One block per data source. Use the attribution wording the source asks for. -->
+  <h3>{{WHAT, e.g. Streets, building footprints, place names}}</h3>
+  <p>© <a href="{{SOURCE_URL}}">{{SOURCE_NAME, e.g. OpenStreetMap contributors}}</a>. <span class="lic">{{LICENCE, e.g. ODbL 1.0}}</span></p>
+  <h3>{{WHAT, e.g. Terrain and aerial imagery}}</h3>
+  <p>© <a href="{{SOURCE_URL}}">{{SOURCE_NAME}}</a>, {{DATASETS}}. <span class="lic"><a href="{{LICENCE_URL}}">{{LICENCE}}</a></span></p>
+</section>
+
+<section>
+  <h2>Source code</h2>
+  <!-- Keep ONE of the two paragraphs.
+       A. A licence file exists in the repository: -->
+  <p>This project is open source: the code is published under the <a href="{{REPO_URL}}/blob/main/LICENSE">{{CODE_LICENCE}}</a> licence at <a href="{{REPO_URL}}">{{REPO_LABEL}}</a>. You can read it, reuse it, report a mistake or propose a fix. The texts are not covered by that licence: {{CONTENT_TERMS, e.g. all rights reserved}}.</p>
+  <!-- B. No licence file yet: the code is visible, nobody has the right to reuse it.
+          Do not call it open source. -->
+  <p>The code of this project is public at <a href="{{REPO_URL}}">{{REPO_LABEL}}</a>.</p>
+</section>
+
+<section>
+  <h2>What is real, what is generated</h2>
+  <!-- Three honest statements, in this order. Adapt the nouns, keep the distinctions. -->
+  <p><strong>From data.</strong> {{WHAT COMES STRAIGHT FROM THE SOURCES, e.g. The terrain, the streets, the footprint and height of every building come from the data listed above.}}</p>
+  <p><strong>Modelled by hand.</strong> {{WHAT WAS BUILT FROM REFERENCE, e.g. The landmark buildings were modelled by hand, using public photographs as visual reference only. They are evocations, not surveys, and no photograph is reproduced in the game.}}</p>
+  <p><strong>Generated.</strong> {{WHAT IS PLAUSIBLE BUT INVENTED, e.g. Everywhere else, facades, wall colours, gardens and street furniture are generated automatically. They do not depict the real homes of the people who live there.}}</p>
+  <p>{{NAMES, e.g. Shop and place names come from OpenStreetMap.}} This is an independent project, not affiliated with {{WHO, e.g. the municipality or any business named here}}.</p>
+</section>
+
+<section>
+  <h2>Third-party assets</h2>
+  <!-- State the licence situation in one sentence, then what you changed. -->
+  <p>{{LICENCE SUMMARY, e.g. All textures, skies and 3D models below were released by their authors under CC0 1.0. Attribution is not required; they are credited anyway.}} {{CHANGES, e.g. Files were resized, compressed and converted for the web.}}</p>
+  <h3>{{GROUP, e.g. Textures}}</h3>
+  <table>
+    <tr><th>Asset</th><th>Author</th><th>Licence</th><th>Used for</th></tr>
+    <!-- one row per asset; the asset name links to its own source page, not to a home page -->
+    <tr><td><a href="{{ASSET_PAGE_URL}}">{{ASSET_NAME}}</a></td><td>{{AUTHOR}}</td><td>{{LICENCE}}</td><td>{{WHERE IN THE GAME}}</td></tr>
+  </table>
+  <h3>{{GROUP, e.g. Sounds}}</h3>
+  <table>
+    <tr><th>Sound</th><th>Author</th><th>Licence</th><th>Changes</th></tr>
+    <tr><td><a href="{{SOUND_PAGE_URL}}">{{SOUND_NAME}}</a></td><td>{{AUTHOR}}</td><td>{{LICENCE}}</td><td>{{e.g. cut to 24 s, filtered, re-encoded}}</td></tr>
+  </table>
+  <!-- Anything synthesised or drawn by the project itself: say so, it answers "and this one?" -->
+  <p>{{MADE HERE, e.g. Footsteps and jump sounds are synthesised by the game.}}</p>
+</section>
+
+<section>
+  <h2>Software</h2>
+  <table>
+    <tr><th>Library</th><th>Author</th><th>Licence</th><th>Role</th></tr>
+    <tr><td><a href="{{LIB_URL}}">{{LIB_NAME}}</a></td><td>{{LIB_AUTHOR}}</td><td>{{LICENCE}}</td><td>{{ROLE, e.g. 3D rendering}}</td></tr>
+  </table>
+</section>
+
+<footer><a href="/">← Back to {{GAME_NAME}}</a></footer>
+</main>
+</body>
+</html>

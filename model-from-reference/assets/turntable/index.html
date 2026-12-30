@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turntable</title>
+<!-- importmap -->
+<!-- The line above is replaced with an import map by scripts/turntable_shots.mjs. A dev server that resolves
+     bare imports itself (Vite and the like) leaves it alone. Opening this file straight from disk does not work. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #d9dbde; font: 12px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c1e21; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #tiles { position: fixed; inset: 0; pointer-events: none; }
+  .tile { position: absolute; box-sizing: border-box; overflow: hidden; border: 1px solid rgba(0, 0, 0, .16); }
+  .sheet .tile.pick { pointer-events: auto; cursor: zoom-in; }
+  .cap { position: absolute; left: 6px; top: 5px; max-width: calc(100% - 12px); padding: 1px 6px; border-radius: 3px; background: rgba(255, 255, 255, .82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap b { font-weight: 650; }
+  .guide { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(200, 40, 40, .75); }
+  .guide i { position: absolute; right: 4px; top: -15px; font-style: normal; font-size: 10px; color: #b02222; background: rgba(255, 255, 255, .7); padding: 0 3px; }
+  .info { background: #f3f4f5; padding: 8px 10px; }
+  .info h1 { font-size: 15px; margin: 0 0 6px; }
+  .info p { margin: 0 0 5px; }
+  .info .k { color: #5b6067; }
+  .info ol { margin: 2px 0 6px; padding-left: 18px; }
+  .info .warn { background: #ffe9a8; border-radius: 3px; padding: 1px 5px; margin: 0 0 3px; }
+  .ref { background: #fff; }
+  .ref img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  #error { position: fixed; inset: 0; margin: 0; padding: 24px; background: #fff; color: #a01010; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; z-index: 9; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="tiles"></div>
+<pre id="error" hidden></pre>
+<script>window.__game = { ready: false };</script>
+<script type="module" src="./turntable.js"></script>
+</body>
+</html>

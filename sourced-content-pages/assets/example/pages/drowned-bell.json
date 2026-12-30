@@ -1,0 +1,64 @@
+{
+  "id": "drowned-bell",
+  "group": "stories",
+  "order": 1,
+  "title": "The legend of the drowned bell",
+  "seoTitle": "The drowned bell of Port-Example: the legend",
+  "description": "A bell lost at sea that is said to ring before a storm: the legend of the drowned bell of Port-Example, its versions, and what is known.",
+  "lead": "People in Port-Example tell that a bell lies on the sea bed off the breakwater. It is said to ring when a storm is coming.",
+  "nature": "legend",
+  "kind": "article",
+  "sections": [
+    {
+      "heading": "The legend",
+      "paragraphs": [
+        "According to the legend, the town ordered a bell for its chapel from a foundry across the bay. The boat that carried it met bad weather within sight of the harbour, and the bell went overboard.",
+        "It is said that the bell has rung under water ever since, on the evenings before a gale, and that the fishermen who hear it stay ashore."
+      ]
+    },
+    {
+      "heading": "One tale, several versions",
+      "paragraphs": [
+        "The tale changes with the teller. In one version the crew threw the bell overboard to save the boat. In another the boat sank with it.",
+        "None of the pages read names the foundry, the boat or the year, and none ties the tale to a recorded wreck."
+      ]
+    },
+    {
+      "heading": "On the spot",
+      "paragraphs": [
+        "The place the tale points to is the water off [the lighthouse](page:lighthouse). There is nothing to see but the sea."
+      ]
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": "Kind of story",
+      "value": "Legend, with no recorded event behind it"
+    },
+    {
+      "label": "Place",
+      "value": "Off the breakwater"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tales of the coast: the drowned bell",
+      "url": "https://tales.example.org/drowned-bell"
+    },
+    {
+      "title": "Coast Gazette: the bell that rings before the storm",
+      "url": "https://gazette.example.com/2021/the-bell-before-the-storm"
+    }
+  ],
+  "uncertainties": [
+    "A name for the boat (\"the Marigold\") appears on one page only, with no earlier reference. Left out.",
+    "Whether the chapel ever ordered a bell: no source read says so outside the tale."
+  ],
+  "corrections": [
+    "Boat name removed: one source, no earlier trace.",
+    "\"In 1790\" removed: the year is in none of the pages read.",
+    "First paragraph now opens with \"According to the legend\": the draft told it as an event."
+  ],
+  "verification": "verified",
+  "updated": "2026-12-30"
+}

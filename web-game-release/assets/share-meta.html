@@ -1,0 +1,38 @@
+<!--
+  Share and SEO tags: paste into the <head> of EVERY page (entry page, credits, generated
+  text pages), then replace the {{...}} values. Check the built result with:
+      node scripts/check_meta.mjs dist --root dist --site {{SITE_ORIGIN}}
+
+  - Every URL here is absolute (https://...). A relative og:image shares as no image.
+  - The description is read by anyone who receives the link, in any chat: keep private
+    context out of it, even when the game itself is meant for a small circle.
+  - og:title may differ per page; og:image can be the same card everywhere.
+  - {{SITE_ORIGIN}} appears in several tags of every page: when the address changes
+    (a custom domain replaces the host's default one), change them all, and let
+    check_meta's "site" option prove none was forgotten.
+  - Address not known yet (no host chosen, or a default address that only the first
+    deploy prints)? Write a stand-in, https://my-game.invalid, check with it as "site",
+    and replace it in every page the day the real address exists.
+  - {{PAGE_PATH}} is the address the host really serves: "/" for the entry page, then
+    "/credits" on a host that drops ".html", "/credits.html" on one that keeps it.
+    verify_live.mjs with "--path /credits" tells you which host you have.
+-->
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{ONE_SENTENCE: what it is and why open it, 50 to 160 characters}}">
+<link rel="canonical" href="{{SITE_ORIGIN}}{{PAGE_PATH}}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{ONE_SENTENCE}}">
+<meta property="og:url" content="{{SITE_ORIGIN}}{{PAGE_PATH}}">
+<meta property="og:image" content="{{SITE_ORIGIN}}/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{WHAT THE PICTURE SHOWS, for someone who cannot see it}}">
+<meta property="og:locale" content="{{LOCALE, e.g. en_US or fr_FR}}">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="theme-color" content="{{ACCENT_COLOUR, e.g. #b3352b}}">

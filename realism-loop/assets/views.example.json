@@ -1,0 +1,35 @@
+[
+  {
+    "name": "main-street-eye",
+    "pos": [2, 1.6, 30],
+    "look": [0, 2.5, -20],
+    "subject": "the main street at walking height: road, verge, both rows of houses",
+    "must": true,
+    "fps": true
+  },
+  {
+    "name": "square-close",
+    "at": [20, 18, 0.9],
+    "subject": "the square from the player's own camera, HUD included",
+    "must": true
+  },
+  {
+    "name": "landmark-front",
+    "pos": [-120, 2.2, 14],
+    "look": [-129, 3, -4],
+    "near": [-124, 8],
+    "subject": "the landmark the human named first, from where a visitor stands to photograph it",
+    "must": true
+  },
+  {
+    "name": "high-wide",
+    "pos": [60, 70, 140],
+    "look": [0, 0, 0],
+    "subject": "the whole place from above: ground between things, density, repetition"
+  },
+  {
+    "name": "far-edge",
+    "url": "?auto&at=300,-240,2.4",
+    "subject": "where detail stops: the edge of what is modelled, seen from inside"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "id": "port-example",
+  "path": "visit-port-example",
+  "title": "Visiting Port-Example",
+  "seoTitle": "Visiting Port-Example: harbour, lighthouse and stories",
+  "description": "Port-Example, a fictional harbour town: how it grew around its quay and what there is to see on a walk from the lighthouse to the harbour front.",
+  "lead": "Port-Example is a small harbour town built around a stone quay. It can be walked from end to end in half an hour.",
+  "nature": "fact",
+  "kind": "article",
+  "about": {
+    "type": "Place",
+    "name": "Port-Example"
+  },
+  "sections": [
+    {
+      "heading": "A town built around its quay",
+      "paragraphs": [
+        "The quay was built in the 1840s to shelter the fishing boats. The houses of the harbour front date from the following decades.",
+        "The fishing fleet shrank during the twentieth century. The harbour now mostly receives small pleasure boats."
+      ]
+    },
+    {
+      "heading": "What to see",
+      "paragraphs": [
+        "The walk usually starts at [the lighthouse](page:lighthouse), at the end of the breakwater, and comes back along the harbour front.",
+        "The town also has its [legends and stories](/stories), told on their own pages."
+      ]
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": "Quay",
+      "value": "Built in the 1840s"
+    },
+    {
+      "label": "On foot",
+      "value": "About half an hour from end to end"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Port-Example town council: history of the harbour",
+      "url": "https://council.example.net/history/harbour"
+    },
+    {
+      "title": "Regional heritage register: Port-Example quay",
+      "url": "https://heritage.example.org/register/port-example-quay"
+    },
+    {
+      "title": "Coast Gazette: a town and its boats",
+      "url": "https://gazette.example.com/2019/a-town-and-its-boats"
+    }
+  ],
+  "uncertainties": [
+    "Year the quay was finished: 1843 for the council, 1846 for the heritage register. The text says \"in the 1840s\".",
+    "Size of the fishing fleet at its peak: one source only (the gazette), figure left out."
+  ],
+  "corrections": [
+    "\"Sixty boats at its peak\" removed: a single source.",
+    "\"Finished in 1843\" replaced by \"in the 1840s\": the two sources give different years."
+  ],
+  "verification": "verified",
+  "updated": "2026-12-12",
+  "order": 1
+}
